@@ -166,12 +166,14 @@ body.sol3d #card{display:none}
  body.dock-on #ss{inset:calc(env(safe-area-inset-top,0px) + 70px) 400px 0 340px;z-index:4;padding-top:0}
  body.dock-on #ssbody{max-width:none}
  body.dock-on #ssx{display:none}
- body.dock-on #ssc{max-height:calc(100vh - 340px)}
+ body.dock-on #ssc{max-height:calc(100vh - 300px)}
  #tkbody,#sybody{max-width:980px}
  #syl,#sycv{max-width:760px}
  #sycv{max-height:44vh}
  #ssc,#tkc{max-height:58vh}
 }
+@media(min-width:900px){body:not(.dock-on):not(.saver) #ssbody{max-width:860px}body:not(.dock-on):not(.saver) #ssc{max-height:calc(100vh - 150px)}}
+@media(min-width:1180px){body:not(.dock-on):not(.saver) #ssbody{max-width:1480px;display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:24px;align-items:start;align-content:start}body:not(.dock-on):not(.saver) #ssc{grid-column:1;grid-row:1/span 3;width:100%;max-height:calc(100vh - 110px);aspect-ratio:1}body:not(.dock-on):not(.saver) #ssctl,body:not(.dock-on):not(.saver) #sscards,body:not(.dock-on):not(.saver) #ssnote{grid-column:2}}
 #tip{position:fixed;z-index:3;pointer-events:none;background:rgba(14,18,30,.95);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;color:var(--fg);white-space:nowrap}
 #tip[hidden]{display:none}#tip span{color:var(--dim);margin-left:8px}
 kbd{display:inline-block;min-width:22px;text-align:center;padding:2px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:#10152a;font:12px GPSans,system-ui,sans-serif;color:var(--fg)}
@@ -277,12 +279,14 @@ kbd{font-family:var(--ui);font-weight:500;background:linear-gradient(180deg,#182
 #dbtn{white-space:nowrap}
 @media(max-width:899px){#dbtn{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:3;padding:6px 11px;font-size:12px;backdrop-filter:blur(10px)}}
 
-@media(min-width:1280px){#sel{width:min(520px,calc(100vw - 900px))}}
-@media(min-width:900px) and (max-width:1279px){
+@media(min-width:900px){
  #top h1{flex:0 0 auto}
- #sel{position:static;transform:none;flex:1 1 0;width:auto;min-width:0;margin-left:16px}
+ #sel{position:static;transform:none;flex:0 1 560px;width:auto;min-width:120px;margin:0 auto 0 16px}
+ #top button{flex:0 0 auto;white-space:nowrap}
+ #res{left:190px;transform:none;width:min(560px,calc(100vw - 700px))}
+}
+@media(min-width:900px) and (max-width:1279px){
  #top button::after{display:none}
- #res{left:190px;transform:none;width:min(520px,calc(100vw - 640px))}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -411,7 +415,7 @@ html[dir=rtl] #dbtn{right:auto;left:12px}
 html[dir=rtl] #top input{padding-left:10px;padding-right:34px;background-position:right 10px center}
 @media(min-width:900px){html[dir=rtl] #card{right:auto;left:20px}html[dir=rtl] #lgm,html[dir=rtl] #fp{left:20px}}
 html[lang=ar] canvas,html[lang=ar] #lbl{direction:ltr}
-@media(min-width:1280px){html:not([lang=en]) #sel{width:min(560px,30vw)}}
+
 </style>
 </head>
 <body>
@@ -1603,7 +1607,7 @@ const wideG=new THREE.Group();wideG.visible=false;scene.add(wideG);
  const gc=P(17.7611,-28.936,1).normalize().multiplyScalar(15000);
  wideG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),gc]),new THREE.LineBasicMaterial({color:0xe0a14a,transparent:true,opacity:.6})));
  lab('toward the galactic center',gc.clone().multiplyScalar(1.03),'r');L[L.length-1].w=true;lab('Sun',new THREE.Vector3(0,120,0),'r');L[L.length-1].w=true}
-const FL={pl:'all',on:{O:1,B:1,A:1,F:1,G:1,K:1,M:1},max:300,rings:true,drops:true,labels:true};try{if(localStorage.getItem('gp.drops')==='0')FL.drops=false}catch(e){}let curSel=-1,fr=0,near=[];const pool=[];for(let k=0;k<36;k++){const e=document.createElement('div');e.className='l';lbl.appendChild(e);pool.push(e)}
+const FL={pl:'all',on:{O:1,B:1,A:1,F:1,G:1,K:1,M:1},max:300,rings:true,drops:false,labels:true};try{if(localStorage.getItem('gp.drops')==='1')FL.drops=true}catch(e){}let curSel=-1,fr=0,near=[];const pool=[];for(let k=0;k<36;k++){const e=document.createElement('div');e.className='l';lbl.appendChild(e);pool.push(e)}
 let nbNear=[];
 function updLabelsW(){if(!FL.labels){pool.forEach(e=>e.style.display='none');return}if(fr++%12===0){nbNear=NBV.map((v,i)=>[cam.position.distanceToSquared(v),i]).sort((a,b)=>a[0]-b[0]).slice(0,36).map(a=>a[1]);if(nbSel>=0&&!nbNear.includes(nbSel))nbNear[35]=nbSel}
  pool.forEach((e,k)=>{const i=nbNear[k];if(i===undefined){e.style.display='none';return}const p=NBV[i].clone().project(cam);if(p.z>1){e.style.display='none';return}const d=cam.position.distanceTo(NBV[i]);e.style.display='';e.textContent=NB[i][1]||NB[i][0];e.classList.toggle('on',i===nbSel);e.style.opacity=i===nbSel?1:Math.max(.25,Math.min(1,1.4-d/9000));e.style.left=(p.x+1)/2*innerWidth+'px';e.style.top=(1-p.y)/2*innerHeight+'px'})}
@@ -2202,9 +2206,9 @@ const selName=s=>s[0]==='p'?PL[s[1]][0]:s[0]==='c'?COM2[s[1]][0]:SBK[s[0]][0][s[
 function bodyNow(s){const jd=Date.now()/86400000+2440587.5,v=selXYZ(s,jd),e=pPos(PL[2][2],(jd-2451545)/36525);return {sun:Math.hypot(v[0],v[1],v[2]),earth:Math.hypot(v[0]-e[0],v[1]-e[1],v[2]-e[2])}}
 const diamKm=H=>1329/Math.sqrt(.14)*Math.pow(10,-H/5);
 let ssSel=null;
-let ssCom=true;
-let ssAst=true;const FLG={n:true,t:true,k:true};
-let ssT=Date.now(),ssRate=1/86400,ssMax=32,ssLast=0,ssN=0;
+let ssCom=false;
+let ssAst=true;const FLG={n:false,t:false,k:false};
+let ssT=Date.now(),ssRate=1/86400,ssMax=6,ssLast=0,ssN=0;
 const ssCent=t=>(t-J2K)/3155760000000;
 function ssMark(){ssctl.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.z!==undefined?+b.dataset.z===ssMax:b.dataset.r!==undefined?+b.dataset.r===ssRate:b.dataset.a!==undefined?ssAst:b.dataset.c!==undefined?ssCom:b.dataset.q!==undefined?FLG[b.dataset.q]:false))}
 ssctl.innerHTML=[['Inner',1.8],['Belt',6],['Planets',32],['Outer',60],['Far',130]].map(z=>"<button data-z='"+z[1]+"'>"+z[0]+"</button>").join('')+[['Pause',0],['Live',1/86400],['1 d/s',1],['10 d/s',10],['100 d/s',100],['1 y/s',365.25]].map(r=>"<button data-r='"+r[1]+"'>"+r[0]+"</button>").join('')+"<button data-a='1'>Asteroids</button><button data-q='n'>Near-Earth</button><button data-q='t'>Trojans</button><button data-q='k'>Distant</button><button data-c='1'>Comets</button><button data-now='1'>Now</button><button data-sv='1'>Screensaver</button>";
@@ -2215,7 +2219,7 @@ c.addEventListener('wheel',e=>{e.preventDefault();zm(Math.exp(e.deltaY*.0015))},
 c.addEventListener('pointerdown',e=>{pt.set(e.pointerId,e);if(pt.size===2){const v=[...pt.values()];d0=Math.hypot(v[0].clientX-v[1].clientX,v[0].clientY-v[1].clientY);m0=ssMax}});
 c.addEventListener('pointermove',e=>{if(!pt.has(e.pointerId))return;pt.set(e.pointerId,e);if(pt.size===2&&d0){const v=[...pt.values()],d=Math.hypot(v[0].clientX-v[1].clientX,v[0].clientY-v[1].clientY);ssMax=Math.min(130,Math.max(.5,m0*d0/d));ssDraw()}});
 const up=e=>{pt.delete(e.pointerId);if(pt.size<2)d0=0};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)})();
-function ssDraw(){if(ss.hidden)return;const T=ssCent(ssT),S=290/ssMax,P=PL.map(p=>pPos(p[2],T)),E=P[2];
+function ssDraw(){if(ss.hidden)return;if(!SAVER){const cw=ssc.clientWidth;if(cw>0){const want=Math.max(640,Math.min(1600,Math.round(cw*Math.min(2,window.devicePixelRatio||1)/64)*64));if(ssc.width!==want){ssc.width=want;ssc.height=want}}}const T=ssCent(ssT),S=290/ssMax,P=PL.map(p=>pPos(p[2],T)),E=P[2];
  sx.setTransform(ssc.width/640,0,0,ssc.height/640,0,0);sx.clearRect(0,0,640,640);sx.font='12px GPSans,system-ui,sans-serif';
  PL.forEach((p,k)=>{const q=pEl(p[2],T);if(q.a*S<3)return;sx.strokeStyle='#26365f';sx.beginPath();for(let n=0;n<=120;n++){const o=orbRot(q.a,q.e,q.I,q.O,q.w,n/120*2*Math.PI);n?sx.lineTo(320+o[0]*S,320-o[1]*S):sx.moveTo(320+o[0]*S,320-o[1]*S)}sx.stroke()});
  const sg=sx.createRadialGradient(320,320,0,320,320,9);sg.addColorStop(0,'#fff3c4');sg.addColorStop(1,'rgba(255,200,80,0)');sx.fillStyle=sg;sx.beginPath();sx.arc(320,320,9,0,7);sx.fill();
